@@ -3,8 +3,10 @@
    In de Developer Portal bij OAuth2 > Redirects moet precies dit adres staan: http://127.0.0.1:53682/callback */
 module.exports = {
   clientId: "1565697309394608210",
-  uitnodiging: "wbzVKyDaS",
-  uitnodigingUrl: "https://discord.gg/wbzVKyDaS",
+  uitnodiging: "jmeQ95evWc",
+  uitnodigingUrl: "https://discord.gg/jmeQ95evWc",
+  /* Optioneel: het ID van de server (Discord: Ontwikkelaarsmodus aan, rechtsklik op de server, Server-ID kopiëren). Als dit is ingevuld, is inloggen niet meer afhankelijk van de uitnodiging. */
+  serverId: "",
   poort: 53682,
   /* true: de app is alleen te gebruiken als je met Discord bent ingelogd en in de server zit (alleen actief zodra clientId is ingevuld) */
   verplicht: true,

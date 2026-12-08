@@ -9435,6 +9435,9 @@ window.OSRSPath = (function () {
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   /* editie: [datum, kop, onderkop, artikelen [rubriek, kop, tekst, tijd], kader [titel, tekst], advertentie] */
   var LOG = [
+    ["2026-12-08", "DE DEUR STAAT WEER OPEN", "Hotfix: de uitnodiging voor de Discord-server werkt weer.", [
+      ["Discord", "Nieuwe uitnodiging", "De oude uitnodiging van de server was verlopen, waardoor koppelen met Discord niet meer lukte. De app gebruikt nu een nieuwe uitnodiging die niet verloopt.", "12:00"]
+    ]],
     ["2026-11-13", "DE SLAYER-MEESTER HELPT", "Nieuw: een hulp voor je Slayer-taak, en alle quests van Quest Month.", [
       ["Slayer", "Slayer-hulp", "Onder Vechten staat nu Slayer-hulp. Kies je taak en je ziet waar je heen moet, wat je meeneemt, wat je nodig hebt en of je hem beter kunt overslaan of blokkeren. Je levels en quests komen uit Levels en account.", "11:00"],
       ["Quests", "Twee nieuwe quests", "Quest Month, week twee: The Birds and the Wasps (Novice, start bij Farmer Bea in de Digsite) en A Shell of a Friend (Intermediate, in de Haunted Woods).", "10:50"],
@@ -9847,7 +9850,7 @@ window.OSRSPath = (function () {
   if (W.discordStatus) { try { var st0 = await W.discordStatus(); user = st0 && st0.id ? st0 : null; wr(UK, user ? JSON.stringify(user) : null); } catch (e) {} }
   else if (verplicht) { verplicht = false; }
   function geldig(u) { return !!(u && u.inServer && u.ts && Date.now() - u.ts < dagen * 864e5); }
-  var URL_INV = "https://discord.gg/wbzVKyDaS";
+  var URL_INV = "https://discord.gg/jmeQ95evWc";
   function av(u, cls) {
     var ok = u && typeof u.avatar === "string" && /^data:image\/png;base64,[A-Za-z0-9+\/=]+$/.test(u.avatar);
     return '<span class="' + cls + '">' + (ok ? '<img alt="" src="' + u.avatar + '">' : esc(((u && u.naam) || "?").charAt(0).toUpperCase())) + "</span>";
@@ -10323,7 +10326,7 @@ window.OSRSPath = (function () {
   setTimeout(wacht, 2500);
 
   /* Meld een probleem */
-  var DISCORD = "https://discord.gg/wbzVKyDaS";
+  var DISCORD = "https://discord.gg/jmeQ95evWc";
   function rapport() {
     var L = window.OSRSLog, ver = "";
     return (L && L.lijst ? L.lijst() : Promise.resolve({ regels: [] })).then(function (x) {

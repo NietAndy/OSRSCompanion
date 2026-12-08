@@ -73,7 +73,8 @@ async function login(cfg, open, fetchFn, opt) {
   const me = await json(fetchFn, api + "/users/@me", token);
   const guilds = await json(fetchFn, api + "/users/@me/guilds", token);
   let guildId = "";
-  try { const inv = await json(fetchFn, api + "/invites/" + encodeURIComponent(cfg.uitnodiging)); guildId = String((inv.guild && inv.guild.id) || (inv.guild_id) || ""); } catch (e) {}
+  if (/^\d{15,25}$/.test(String(cfg.serverId || ""))) guildId = String(cfg.serverId);
+  if (!guildId) try { const inv = await json(fetchFn, api + "/invites/" + encodeURIComponent(cfg.uitnodiging)); guildId = String((inv.guild && inv.guild.id) || (inv.guild_id) || ""); } catch (e) {}
   if (!guildId) throw new Error("Kon de Discord-server van de uitnodiging niet vinden.");
   const inServer = Array.isArray(guilds) && guilds.some((g) => g && String(g.id) === guildId);
   /* Heeft de gebruiker de Beta-rol? Alleen bekijken als er een rol-ID is ingesteld en de gebruiker in de server zit. Lukt het niet, dan geen beta. */
