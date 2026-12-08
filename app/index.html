@@ -9435,9 +9435,10 @@ window.OSRSPath = (function () {
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   /* editie: [datum, kop, onderkop, artikelen [rubriek, kop, tekst, tijd], kader [titel, tekst], advertentie] */
   var LOG = [
-    ["2026-12-08", "DE DEUR STAAT WEER OPEN", "Hotfix: de uitnodiging voor de Discord-server werkt weer.", [
+    ["2026-12-08", "DE DEUR STAAT WEER OPEN", "Hotfix: de Discord-uitnodiging werkt weer en je kunt altijd updaten.", [
+      ["App", "Updaten zonder inloggen", "Op het inlogscherm staat nu een knop Controleer op updates. Lukt inloggen niet, dan kun je de app toch bijwerken.", "12:30"],
       ["Discord", "Nieuwe uitnodiging", "De oude uitnodiging van de server was verlopen, waardoor koppelen met Discord niet meer lukte. De app gebruikt nu een nieuwe uitnodiging die niet verloopt.", "12:00"]
-    ]],
+    ], ["Het kader", "Wat nog niet is nagelopen", "Inloggen en updaten zijn niet getest op een echte Windows-pc met echte Discord-login. De drops zijn nog van januari 2024."], "GEZOCHT: een uitnodiging die nooit verloopt."],
     ["2026-11-13", "DE SLAYER-MEESTER HELPT", "Nieuw: een hulp voor je Slayer-taak, en alle quests van Quest Month.", [
       ["Slayer", "Slayer-hulp", "Onder Vechten staat nu Slayer-hulp. Kies je taak en je ziet waar je heen moet, wat je meeneemt, wat je nodig hebt en of je hem beter kunt overslaan of blokkeren. Je levels en quests komen uit Levels en account.", "11:00"],
       ["Quests", "Twee nieuwe quests", "Quest Month, week twee: The Birds and the Wasps (Novice, start bij Farmer Bea in de Digsite) en A Shell of a Friend (Intermediate, in de Haunted Woods).", "10:50"],
@@ -9915,13 +9916,39 @@ window.OSRSPath = (function () {
       else if (t.id === "lgSkip" && verplicht) { seq++; wacht = false; intro(); }
       else if (t.id === "lgSkip" || t.id === "lgDone") sluit(true);
       else if (t.id === "lgJoin") join();
+      else if (t.id === "lgUpd") updCheck(t);
+      else if (t.id === "lgUpdGo") updGo(t);
       else if (t.id === "lgOut") { try { if (W.discordLogout) W.discordLogout(); } catch (x) {} setUser(null); }
     });
     scr.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); if (!verplicht) sluit(true); } });
   }
+  /* Updaten kan ook zonder in te loggen: anders zit je vast als inloggen niet lukt en de fix in een nieuwe versie zit */
+  async function updCheck(b) {
+    var tx = document.getElementById("lgUpdT"); if (!tx) return;
+    b.disabled = true; tx.textContent = "Bezig...";
+    var r; try { r = await W.updateCheck(); } catch (e) { r = { error: "Het controleren is niet gelukt." }; }
+    b.disabled = false;
+    if (!r || r.error) { tx.textContent = (r && r.error) || "Het controleren is niet gelukt."; return; }
+    var x = String(r.nieuwste || "").split(".").map(Number), y = String(r.huidig || "").split(".").map(Number), nw = false;
+    for (var i = 0; i < 4; i++) { var p = x[i] || 0, q = y[i] || 0; if (p !== q) { nw = p > q; break; } }
+    if (!nw) { tx.textContent = "Versie " + r.huidig + ". Dit is de nieuwste."; return; }
+    tx.textContent = "Nieuwe versie " + r.nieuwste + " beschikbaar. Je hebt nu " + r.huidig + ".";
+    b.id = "lgUpdGo"; b.textContent = r.install && W.updateInstall ? "Nu bijwerken" : "Downloaden op GitHub"; b.dataset.url = r.url || ""; b.dataset.inst = r.install && W.updateInstall ? "1" : "";
+  }
+  async function updGo(b) {
+    var tx = document.getElementById("lgUpdT"); if (!tx) return;
+    if (!b.dataset.inst) { W.updateOpen(b.dataset.url); return; }
+    b.disabled = true; tx.textContent = "Downloaden... 0%";
+    var off = W.onUpdateVoortgang ? W.onUpdateVoortgang(function (m) { if (m && m.total) tx.textContent = "Downloaden... " + Math.min(100, Math.round(m.got / m.total * 100)) + "%"; }) : null;
+    var res; try { res = await W.updateInstall(); } catch (e) { res = { error: "Bijwerken is niet gelukt." }; }
+    if (off) off();
+    if (res && res.ok) tx.textContent = res.mode === "herstart" ? "Klaar. De app sluit af en start zo opnieuw op met de nieuwe versie." : "Het nieuwe bestand staat in je map Downloads. Sluit deze app en start het nieuwe bestand.";
+    else { b.disabled = false; b.textContent = "Opnieuw proberen"; tx.textContent = (res && res.error) || "Bijwerken is niet gelukt."; }
+  }
   function view(html) { scr.innerHTML = '<div class="lgn-box"><img src="logo.png" alt=""><h2 id="lgT">Gielinor Guide</h2>' + html + "</div>"; }
   function intro(fout) {
     view('<p>' + (verplicht ? (user && !geldig(user) && user.inServer ? "Je inlog is verlopen. Log opnieuw in met Discord om verder te gaan." : "Log in met Discord om Gielinor Guide te gebruiken. Je moet in onze Discord-server zitten.") : "Je eigen gids voor Old School RuneScape. Je gegevens blijven op je eigen pc.") + '</p><button type="button" class="btn dcb" id="lgGo">Verder met Discord</button>' + (verplicht ? "" : '<button type="button" class="btn ghost" id="lgSkip">Zonder inloggen verder</button>') + '<button type="button" class="btn ghost" id="lgJoin">Word lid van de Discord</button>' +
+      (W.updateCheck ? '<button type="button" class="btn ghost" id="lgUpd">Controleer op updates</button><p class="small" id="lgUpdT" aria-live="polite"></p>' : "") +
       (fout ? '<p class="bad" role="alert">' + esc(fout) + "</p>" : "") +
       '<p class="small">De app ziet alleen je naam, avatar en in welke servers je zit. Geen berichten, geen wachtwoord. Er wordt niets op een server van ons bewaard.</p><p class="small">Fanproject, niet van Jagex. Officiële afbeeldingen zijn van Jagex.</p>');
     var b = document.getElementById("lgGo"); if (b) b.focus();
