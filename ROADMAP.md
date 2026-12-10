@@ -19,7 +19,7 @@ Bijgewerkt 2026-11-03. Werkdocument voor de gebruiker en Claude. Een bewerkbare 
 ### Wekelijkse controle op nieuwe OSRS-inhoud (elke vrijdag, vóór het bouwen)
 Doel: alles wat Jagex uitbrengt komt ook in de app. Elke vrijdag loop ik de lijst hieronder langs en zet wat nieuw is in de release van die week. Is er niets nieuw, dan staat dat in de releasenotities.
 1. **Nieuws:** de laatste OSRS-nieuwsberichten en de updatepost van de week (nieuwe content, aanpassingen aan bestaande content, balanswijzigingen).
-2. **Quests en miniquests:** nieuwe quests en wijzigingen in eisen of beloningen. Aantal in de app vergelijken met de wiki (nu 189 quests; laatste controle 11 november 2026: nieuws, quests, miniquests, items en quest-xp nagelopen, drops nog niet).
+2. **Quests en miniquests:** nieuwe quests en wijzigingen in eisen of beloningen. Aantal in de app vergelijken met de wiki (nu 192 quests; laatste controle 10 december 2026: nieuws, quests, miniquests en items nagelopen; drops, kaart, diaries en clues niet gecontroleerd).
 3. **Items:** nieuwe handelbare items voor de Grand Exchange-lijst en de prijzen, plus nieuwe uitrusting voor Gear en Schade.
 4. **Skills en bronnen:** nieuwe trainingsmethoden, vispotten, ertsen, bomen, patches en altaren; wijzigingen in levelsvereisten.
 5. **Monsters en drops:** nieuwe bazen en vijanden, aangepaste drops en drop-kansen, nieuwe pets.
@@ -39,20 +39,20 @@ Gedaan sinds 0.5.7: Sailing-stappen, Achievement Diaries, Prijsmeldingen (#39), 
 | di 3 nov | 0.5.22 en 0.5.22.1 | Klaar: timers met melding en geluid, Meld een probleem naar #bugs en GitHub, hoek linksonder, twee nieuwe quests, leeg scherm verholpen (#2) |
 | 6 nov | 0.5.23 | Klaar: **exe bouwen op GitHub** (GitHub Actions bouwt de Windows-exe uit `app/` met de secret DISCORD_BUG_WEBHOOK en zet hem bij de draft) en **voortgang over tijd** (momentopname bij elke hiscores-ophaling, xp per dag, wanneer je 99 haalt, grafiek per skill) en **kaarticonen** van de OSRS Wiki (bank, altaar, aambeeld en winkels per soort). Deze week geen nieuwe Quest Month-quest |
 | 13 nov | 0.5.24 | **Klaar voor release; staat als draft, de release gaat vrijdag 13 november om 19:00 vanzelf uit.** (Beta voor testers vanaf zondag 8 november, nummer 0.5.23.91 en hoger; daarna meer betas tot vrijdag. 0.5.23.1 vervalt.) **Duidelijkere prijsgrafiek** bij Prijzen (standaard één lijn met de gemiddelde prijs, hoog en laag via een vakje; de analyse en het beste moment om te kopen en te verkopen blijven). **Vinkje bij Quest-volgorde** (#9: een quest afvinken kan nu ook op die pagina). **Slayer-hulp:** opdracht invullen, dan waar je heen moet, welke gear en spullen je nodig hebt, en advies wat je blokkeert of overslaat. **Waar was ik?:** een korte notitie bij elke quest (wat je al gedaan hebt en wat je nog nodig hebt), met op het Overzicht een kaartje met je laatste notitie en een knop "Verder met deze quest", en een herinnering als je de app opent; alles blijft op je pc (ontwerp in Claude Design goedgekeurd). **Meldingen:** "Je kunt weer iets doen" (na het ophalen van je levels: welke quests je nu kunt starten) en een weeksamenvatting van je xp uit de voortgang over tijd. Verder: nieuwe quests van Quest Month (week twee: The Birds and the Wasps en A Shell of a Friend), de stap-voor-stap-route van vier nieuwe quests (Mudfoot's Big Adventure, The Writing's on the Wall en de twee nieuwe), en de xp-beloningen van 18 oudere quests sinds 3 november. **Klaar in beta 0.5.23.93 (11 november):** Slayer-hulp, de routes, de nieuwe quests, quest-xp en 7 nieuwe items; Slayer-gegevens zijn van de OSRS Wiki en niet allemaal nagelopen. Quest Month brengt tot eind november elke week nieuwe quests; die komen in de volgende versies. |
-| 20 nov | 0.5.25 | **Meldingencentrum:** een belletje in de app met alle meldingen die er zijn geweest (timers die klaar zijn, prijsmeldingen, "Je kunt weer iets doen", de weeksamenvatting, de herinnering bij Waar was ik?), zodat je ze bij het openen van de app in één oogopslag ziet; met gelezen en ongelezen, en een knop om te wissen. Alles blijft op je pc. **Afbeeldingen en uitleg bij Zelf maken** in de Kennisbank: plaatjes bij de recepten, en bij juwelen zoals de Ring of Life wat ze doen (#30; beta-testers krijgen dit al vanaf dinsdag 17 november). Wat nog openstond uit 0.5.21: zoeken met item-kaarten (4.129 GE-items), snellere opstart, welkomstblok op het Overzicht en route naast de kaart (ontwerp staat klaar). Nieuwe quests van Quest Month |
-| 27 nov | 0.6.2 | Bufferweek en opruimen; de laatste quests van Quest Month (onder andere The Graveyard). Als er tijd is: Hunter-locaties en meer blokken voor het startscherm (Nieuws, Live positie, Pets, Diaries) |
-| 4 dec | 0.6.3 | **Bossen en drops:** eisen, gear, waarde per kill, kans op een unieke drop en een droog-rekenaar |
-| 11 dec | 0.6.4 | **Ironman-modus:** soort account kiezen (gewoon, Ironman, Hardcore, Ultimate, Group); bij Ironman geen GE-prijzen en flip-tips, wel waar je een item zelf haalt |
-| 18 dec | 0.6.5 | Buffer en opruimen; daarna feestdagenrust |
-| half jan | 0.7.1 | Vergelijken met spelers (#36) |
-| eind jan | 0.8.0 | Over-pagina uitbreiden (rondleiding staat al in 0.5.19) |
-| begin feb | 0.9.0 | Thema's en compacte modus |
-| half feb | 0.9.5 | Bufferweek en opruimen |
-| eind feb | 0.9.8 | Behaalde doelen verdwijnen vanzelf van het startscherm, met terughalen en een Afgerond-lijst (zie 4b) |
-| begin mrt | 0.9.9-rc1 | Test op schone pc, updatetest |
-| half mrt | 1.0.0 | Release met checksums |
+| 18 dec | 0.5.25 | **Beta voor testers: 0.5.24.91 (donderdag 10 december) met de drie nieuwe quests van Quest Month (A New Leaf, Rag and Bone Man III, The Graveyard) en het item Seed of growth.** Verschoven van 20 november. **Meldingencentrum:** een belletje in de app met alle meldingen die er zijn geweest (timers die klaar zijn, prijsmeldingen, "Je kunt weer iets doen", de weeksamenvatting, de herinnering bij Waar was ik?), zodat je ze bij het openen van de app in één oogopslag ziet; met gelezen en ongelezen, en een knop om te wissen. Alles blijft op je pc. **Afbeeldingen en uitleg bij Zelf maken** in de Kennisbank: plaatjes bij de recepten, en bij juwelen zoals de Ring of Life wat ze doen (#30; beta-testers krijgen dit al vanaf dinsdag 17 november). Wat nog openstond uit 0.5.21: zoeken met item-kaarten (4.129 GE-items), snellere opstart, welkomstblok op het Overzicht en route naast de kaart (ontwerp staat klaar). Nieuwe quests van Quest Month |
+| 8 jan | 0.6.2 | Bufferweek en opruimen; de nieuwe quests van Quest Month die dan nog ontbreken. Als er tijd is: Hunter-locaties en meer blokken voor het startscherm (Nieuws, Live positie, Pets, Diaries) |
+| 15 jan | 0.6.3 | **Bossen en drops:** eisen, gear, waarde per kill, kans op een unieke drop en een droog-rekenaar |
+| 22 jan | 0.6.4 | **Ironman-modus:** soort account kiezen (gewoon, Ironman, Hardcore, Ultimate, Group); bij Ironman geen GE-prijzen en flip-tips, wel waar je een item zelf haalt |
+| 29 jan | 0.6.5 | Buffer en opruimen |
+| half feb | 0.7.1 | Vergelijken met spelers (#36) |
+| eind feb | 0.8.0 | Over-pagina uitbreiden (rondleiding staat al in 0.5.19) |
+| begin mrt | 0.9.0 | Thema's en compacte modus |
+| half mrt | 0.9.5 | Bufferweek en opruimen |
+| eind mrt | 0.9.8 | Behaalde doelen verdwijnen vanzelf van het startscherm, met terughalen en een Afgerond-lijst (zie 4b) |
+| begin apr | 0.9.9-rc1 | Test op schone pc, updatetest |
+| half apr | 1.0.0 | Release met checksums |
 
-Data na eind november zijn een schatting. Een release komt elke vrijdag om 19:00 (de geplande release). Schuift iets, dan schuift het laatste item door; de afwerking blijft.
+Data vanaf 18 december zijn een schatting. Geen release op 25 december en 1 januari (feestdagen). Een release komt elke vrijdag om 19:00 (de geplande release). Schuift iets, dan schuift het laatste item door; de afwerking blijft.
 
 ## 4. Na 1.0 (prioriteit A/B/C, moeite S/M/L)
 - Melding in de app als een bug die jij hebt gemeld is opgelost, met de versie (de app onthoudt het Discord-nummer van je melding en kijkt elke 10 minuten bij GitHub; werkt alleen voor meldingen vanaf die versie) – A, L
